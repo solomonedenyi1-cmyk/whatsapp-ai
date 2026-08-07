@@ -59,7 +59,26 @@ const config = {
   admin: {
     whatsappNumbers: parseAdminNumbers(process.env.ADMIN_WHATSAPP_NUMBER),
     whatsappNumber: normalizeWhatsappNumber(process.env.ADMIN_WHATSAPP_NUMBER) || '551234567890@c.us'
-  }
+  },
+  resend: {
+    apiKey: process.env.RESEND_API_KEY || null,
+    fromName: process.env.RESEND_FROM_NAME || '',
+    fromEmail: process.env.RESEND_FROM_EMAIL || '',
+  },
+  cal: {
+    defaultTimeZone: process.env.CAL_DEFAULT_TIMEZONE || 'America/Sao_Paulo',
+  },
+  tts: {
+    provider: process.env.TTS_PROVIDER || 'google',
+    maxChars: parseInt(process.env.TTS_MAX_CHARS) || 5000,
+    mimeType: process.env.TTS_MIME_TYPE || 'audio/ogg',
+    google: {
+      languageCode: process.env.TTS_GOOGLE_LANGUAGE_CODE || 'pt-BR',
+      voiceName: process.env.TTS_GOOGLE_VOICE_NAME || 'pt-BR-Standard-A',
+      speakingRate: parseFloat(process.env.TTS_GOOGLE_SPEAKING_RATE) || 1.0,
+      pitch: parseFloat(process.env.TTS_GOOGLE_PITCH) || 0.0,
+    },
+  },
 };
 
 module.exports = config;
