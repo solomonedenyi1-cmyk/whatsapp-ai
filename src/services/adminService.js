@@ -25,8 +25,7 @@ class AdminService {
       })
       .map((value) => (value.includes('@') ? value : `${value}@c.us`));
 
-    // 🆕 ALL COMMANDS ARE PUBLIC - Empty array = no restrictions
-    this.adminCommands = [];
+    this.adminCommands = ['clear', 'reset'];
 
     // 🆕 Bot control settings with status controls
     this.settings = {
